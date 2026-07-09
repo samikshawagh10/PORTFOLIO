@@ -1,0 +1,36 @@
+{
+  "summary": "Verified 5 requested updates to /portfolio.html + regression of prior features + new /project.html standalone page. All 9 test cases PASS. Three.js is no longer loaded (no external script requests contain 'three'), the hero canvas #hero-canvas [data-testid=hero-particles] is 1920x1080 and animates a particle-network via requestAnimationFrame with 0 console/page errors on load. Fixed nav has frosted-glass backboard (rgba(247,245,241,0.72) + backdrop-filter saturate(1.6) blur(16px) + 1px bottom border + box-shadow) and nav link text is espresso rgb(23,21,15) - legible. Project rows are anchor tags (<a>) pointing to project.html?p={atlas|lumen|draft|pulse} with target=_blank. Standalone project.html renders correct data-driven content for atlas and lumen (document title contains project name, [data-testid=project-title] populated, [data-testid=project-body] has 3 paragraphs / 700+ chars). Back-navigation links point to portfolio.html#projects and contact links to portfolio.html#connect. 3D hover-tilt: pointermove on a project row sets inline transform containing 'perspective(1200px) rotateX(...deg) rotateY(...deg) translateY(-4px)', and pointerleave resets to perspective(1200px) rotateX(0deg) rotateY(0deg). Regression: all 13 .reveal elements gain 'in' class via IntersectionObserver, hero CTAs scroll to sections, connect email is mailto:hello@samiksha.dev, back-to-top #top, 4 socials with target=_blank, footer shows 2026. Mobile 390px: nav-toggle visible, nav-links slide from translateX(390) to 0, link text is white rgb(255,255,255) on rgb(23,21,15) dark overlay (fully legible), clicking a link closes the menu and scrolls to the target section. Layout stability: h1 and hero CTA positions are unchanged (0px shift) between DOM ready and 3s post-load - particle canvas initialization does not cause hero content to sag.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Clean removal of Three.js: no r128 script tag, no MeshPhysicalMaterial warnings. Fresh page load produces 0 console errors and 0 page errors.",
+    "Particle-network implementation uses vanilla canvas 2D + requestAnimationFrame - no external deps. #hero-canvas is absolutely positioned inside .hero (contain: layout paint) which prevents any reflow of hero content during animation - excellent layout stability.",
+    "Frosted nav backdrop uses both -webkit-backdrop-filter and backdrop-filter for cross-browser support. Alpha of 0.72 keeps text legible over any scrolled background.",
+    "Project rows use semantic <a href> with rel=noopener target=_blank - correct pattern for opening in new tab.",
+    "3D tilt handler cleanly resets on pointerleave (rotateX(0) rotateY(0)) rather than clearing style.transform entirely, which avoids a jarring snap and allows the transition to interpolate."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "test_credentials": "N/A - static pages, no auth",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Tested URL base: https://ai-frontend-lab.preview.emergentagent.com. All 5 requested updates verified: (1) particle network replaces Three.js blob - no external three.js requested and #hero-canvas 1920x1080 animates cleanly with 0 errors; (2) fixed nav frosted-glass rgba+blur+border+shadow, dark links; (3) project rows are anchors target=_blank to project.html?p=<slug>; (4) drop-shadow + 3D tilt via inline transform on pointermove; (5) hero content 0px shift after particle init. New /project.html?p=<slug> is data-driven from PROJECTS map {atlas,lumen,draft,pulse}, renders title/body/back links correctly. Mobile menu at 390px shows white text on dark overlay and closes on link click. All previously-passing regression checks still pass. No fixes were needed.",
+  "detailed_test_results": {
+    "test1_particles_no_threejs": "PASS - 0 script requests match 'three'; #hero-canvas 1920x1080; 0 console errors, 0 page errors",
+    "test2_frosted_nav": "PASS - bg rgba(247,245,241,0.72) alpha=0.72>0, backdrop-filter saturate(1.6) blur(16px), border-bottom 1px rgba(23,21,15,0.08), box-shadow 0 6px 24px rgba(23,21,15,0.05), link color rgb(23,21,15)",
+    "test3_project_row_hrefs": "PASS - row1->project.html?p=atlas, row2->lumen, row3->draft, row4->pulse; all tag=A target=_blank",
+    "test4_project_detail_page": "PASS - /project.html?p=atlas title='Atlas — RAG Knowledge Assistant — Samiksha', [data-testid=project-title]='Atlas — RAG Knowledge Assistant', [data-testid=project-body] has 3 paragraphs / 704 chars; /project.html?p=lumen renders 'Lumen — Vision QA Dashboard'; 0 console errors",
+    "test5_project_back_nav": "PASS - [data-testid=project-back] href=portfolio.html#projects, [data-testid=project-back-btn] href=portfolio.html#projects, [data-testid=project-contact] href=portfolio.html#connect",
+    "test6_3d_hover_tilt": "PASS - after pointermove: transform='perspective(1200px) rotateX(1.098deg) rotateY(-2.328deg) translateY(-4px)'; after pointerleave: 'perspective(1200px) rotateX(0deg) rotateY(0deg)'",
+    "test7_regression": "PASS - 13/13 reveals in; hero-cta-projects scrolls to projects (top=0); connect email=mailto:hello@samiksha.dev; back-to-top=#top; 4 socials (github/linkedin/x/dribbble); footer shows 'Samiksha © 2026'",
+    "test8_mobile_390": "PASS - nav-toggle visible, nav-links pre-toggle transform=translateX(390px), post-toggle translateX(0), link color rgb(255,255,255) on bg rgb(23,21,15), after clicking nav-projects transform returns to translateX(390px) and projects section top=0",
+    "test9_layout_stability": "PASS - h1_top and cta_top identical between DOM ready and 3s post-particle-init (0.0px shift)"
+  }
+}

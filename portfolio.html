@@ -58,8 +58,13 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    mix-blend-mode: difference;
-    padding: 26px 0;
+    padding: 20px 0;
+    background: rgba(247, 245, 241, 0.72);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+    border-bottom: 1px solid rgba(23, 21, 15, 0.08);
+    box-shadow: 0 6px 24px rgba(23, 21, 15, 0.05);
+    transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
   }
   nav .wrap {
     display: flex;
@@ -70,27 +75,29 @@
     font-family: var(--serif);
     font-size: 22px;
     letter-spacing: -0.01em;
-    color: #fff;
+    color: var(--espresso);
   }
-  .logo em { color: #fff; }
+  .logo em { color: var(--gold); }
   .nav-links {
     display: flex;
     gap: 34px;
     list-style: none;
   }
   .nav-links a {
-    color: #fff;
+    color: var(--espresso);
     font-size: 14px;
     letter-spacing: 0.02em;
     position: relative;
     padding-bottom: 2px;
+    transition: color 0.3s var(--ease);
   }
+  .nav-links a:hover { color: var(--gold); }
   .nav-links a::after {
     content: "";
     position: absolute;
     left: 0; bottom: 0;
     width: 0; height: 1px;
-    background: #fff;
+    background: var(--gold);
     transition: width 0.4s var(--ease);
   }
   .nav-links a:hover::after { width: 100%; }
@@ -106,7 +113,7 @@
   .nav-toggle span {
     display: block;
     width: 24px; height: 1.5px;
-    background: #fff;
+    background: var(--espresso);
     transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
   }
 
@@ -117,13 +124,15 @@
     display: flex;
     align-items: center;
     overflow: hidden;
+    contain: layout paint;
   }
-  #blob-canvas {
+  #hero-canvas {
     position: absolute;
-    top: 0; right: -6%;
-    width: 62%;
+    inset: 0;
+    width: 100%;
     height: 100%;
     z-index: 0;
+    opacity: 0.9;
     transition: opacity 0.8s ease;
   }
   .hero-inner {
@@ -177,6 +186,7 @@
   .btn-primary {
     background: var(--espresso);
     color: var(--paper);
+    box-shadow: 0 8px 24px rgba(23, 21, 15, 0.18);
   }
   .btn-primary:hover {
     background: var(--gold);
@@ -260,22 +270,30 @@
   }
 
   /* ============ PROJECTS ============ */
+  .projects-list { perspective: 1200px; }
   .project-row {
     display: grid;
     grid-template-columns: 60px 1.3fr 1.6fr auto;
     align-items: center;
     gap: 30px;
-    padding: 34px 24px;
-    margin: 0 -24px;
-    border-top: 1px solid var(--line);
-    border-radius: 14px;
-    transition: background-color 0.45s var(--ease), transform 0.45s var(--ease);
+    padding: 34px 34px;
+    margin-bottom: 20px;
+    background: #FCFBF8;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(23, 21, 15, 0.04), 0 10px 30px rgba(23, 21, 15, 0.05);
+    transform-style: preserve-3d;
+    transition: box-shadow 0.4s var(--ease), background-color 0.4s var(--ease);
+    will-change: transform;
   }
-  .project-row:last-child { border-bottom: 1px solid var(--line); }
   .project-row:hover {
-    background: var(--paper-tint);
-    transform: translateX(10px);
+    background: #ffffff;
+    box-shadow: 0 24px 55px rgba(23, 21, 15, 0.16);
   }
+  .project-row .idx,
+  .project-row .p-name,
+  .project-row .p-desc,
+  .project-row .p-tags { transform: translateZ(34px); }
   .project-row .idx {
     font-size: 13px;
     color: var(--gold);
@@ -286,7 +304,9 @@
     font-weight: 300;
     font-size: clamp(1.4rem, 2.6vw, 2rem);
     letter-spacing: -0.01em;
+    transition: color 0.35s var(--ease);
   }
+  .project-row:hover .p-name { color: var(--gold); }
   .project-row .p-desc {
     color: rgba(23, 21, 15, 0.6);
     font-size: 0.98rem;
@@ -314,6 +334,7 @@
     color: var(--paper);
     border-radius: 34px;
     padding: 110px 70px;
+    box-shadow: 0 40px 80px rgba(23, 21, 15, 0.22);
   }
   .testimonials .section-head { color: rgba(247,245,241,0.5); }
   .testimonials .section-head .bar { background: var(--line-inv); }
@@ -409,17 +430,18 @@
       mix-blend-mode: normal;
     }
     .nav-links.open { transform: translateX(0); }
-    .nav-links a { font-size: 22px; font-family: var(--serif); }
-    nav.menu-open { mix-blend-mode: normal; }
+    .nav-links a { font-size: 22px; font-family: var(--serif); color: #fff; }
+    .nav-links a:hover { color: var(--gold); }
+    nav.menu-open {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+      box-shadow: none;
+    }
     nav.menu-open .nav-toggle span { background: #fff; }
 
-    #blob-canvas {
-      width: 100%;
-      right: 0;
-      top: -6%;
-      height: 62%;
-      opacity: 0.5;
-    }
+    #hero-canvas { opacity: 0.55; }
     .hero-inner { padding: 150px 0 90px; }
     .section-pad { padding: 90px 0; }
     .info-grid { grid-template-columns: 1fr; gap: 56px; }
@@ -427,10 +449,13 @@
     .project-row {
       grid-template-columns: 1fr;
       gap: 12px;
-      padding: 26px 18px;
-      margin: 0 -18px;
+      padding: 26px 22px;
+      margin-bottom: 16px;
     }
-    .project-row:hover { transform: none; }
+    .project-row .idx,
+    .project-row .p-name,
+    .project-row .p-desc,
+    .project-row .p-tags { transform: none; }
     .project-row .p-tags { justify-content: flex-start; }
 
     .testimonials { padding: 70px 30px; border-radius: 24px; }
@@ -444,7 +469,7 @@
   @media (prefers-reduced-motion: reduce) {
     * { scroll-behavior: auto; }
     .reveal { opacity: 1 !important; transform: none !important; transition: none; }
-    #blob-canvas { display: none; }
+    #hero-canvas { display: none; }
   }
 </style>
 </head>
@@ -468,7 +493,7 @@
 
   <!-- HERO -->
   <header class="hero" id="top" data-testid="hero-section">
-    <canvas id="blob-canvas" data-testid="hero-blob"></canvas>
+    <canvas id="hero-canvas" data-testid="hero-particles"></canvas>
     <div class="wrap">
       <div class="hero-inner">
         <div class="eyebrow">Frontend Developer &amp; AI / ML Builder</div>
@@ -540,33 +565,35 @@
         <span class="num">02</span><span>—</span><span>Projects</span><span class="bar"></span>
       </div>
 
-      <a class="project-row reveal" href="#" data-testid="project-row-1">
+      <div class="projects-list">
+      <a class="project-row reveal" href="project.html?p=atlas" target="_blank" rel="noopener" data-testid="project-row-1">
         <span class="idx">01</span>
         <span class="p-name">Atlas — RAG Knowledge Assistant</span>
         <span class="p-desc">A retrieval-augmented chat layer over private docs, with cited answers and streaming responses.</span>
         <span class="p-tags"><span>LangChain</span><span>Claude</span><span>FastAPI</span></span>
       </a>
 
-      <a class="project-row reveal" href="#" data-testid="project-row-2">
+      <a class="project-row reveal" href="project.html?p=lumen" target="_blank" rel="noopener" data-testid="project-row-2">
         <span class="idx">02</span>
         <span class="p-name">Lumen — Vision QA Dashboard</span>
         <span class="p-desc">Real-time defect detection pipeline with a calm review interface for annotators.</span>
         <span class="p-tags"><span>TensorFlow</span><span>OpenCV</span><span>Next.js</span></span>
       </a>
 
-      <a class="project-row reveal" href="#" data-testid="project-row-3">
+      <a class="project-row reveal" href="project.html?p=draft" target="_blank" rel="noopener" data-testid="project-row-3">
         <span class="idx">03</span>
         <span class="p-name">Draft — AI Writing Studio</span>
         <span class="p-desc">A minimal editor with inline model suggestions, tone controls and versioned history.</span>
         <span class="p-tags"><span>React</span><span>Claude</span><span>Streamlit</span></span>
       </a>
 
-      <a class="project-row reveal" href="#" data-testid="project-row-4">
+      <a class="project-row reveal" href="project.html?p=pulse" target="_blank" rel="noopener" data-testid="project-row-4">
         <span class="idx">04</span>
         <span class="p-name">Pulse — Analytics Front-End</span>
         <span class="p-desc">Accessible, fast dashboard framework with server components and smooth data transitions.</span>
         <span class="p-tags"><span>Next.js</span><span>TypeScript</span><span>Python</span></span>
       </a>
+      </div>
     </div>
   </section>
 
@@ -621,8 +648,7 @@
     </div>
   </footer>
 
-  <!-- Three.js (CDN) for the single hero blob only -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lightweight particle-network hero background + card tilt (no dependencies) -->
   <script>
   (function () {
     "use strict";
@@ -663,130 +689,118 @@
       document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
     }
 
-    /* ---------- The single 3D blob ---------- */
-    var canvas = document.getElementById("blob-canvas");
-    if (prefersReduced || !window.THREE || !canvas) { return; }
+    /* ---------- Hero particle network ---------- */
+    var canvas = document.getElementById("hero-canvas");
+    if (canvas && !prefersReduced) {
+      var ctx = canvas.getContext("2d");
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = 0, H = 0, particles = [], rafId = null;
+      var mouseP = { x: -9999, y: -9999 };
+      var COUNT = 0, MAXD = 160;
 
-    var renderer, scene, camera, mesh, geometry, basePositions, frameId;
-    var mouse = { x: 0, y: 0 };
-    var target = { x: 0, y: 0 };
+      function sizeCanvas() {
+        W = canvas.offsetWidth;
+        H = canvas.offsetHeight;
+        if (!W || !H) { return; }
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        COUNT = Math.max(28, Math.min(90, Math.floor((W * H) / 17000)));
+        MAXD = Math.min(170, Math.max(110, W / 9));
+        buildParticles();
+      }
 
-    function init() {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      function buildParticles() {
+        particles = [];
+        for (var i = 0; i < COUNT; i++) {
+          particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22
+          });
+        }
+      }
 
-      scene = new THREE.Scene();
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        var i, j, p, a, b, dx, dy, d;
 
-      camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-      camera.position.z = 5.2;
+        for (i = 0; i < particles.length; i++) {
+          p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) { p.vx *= -1; p.x = Math.max(0, Math.min(W, p.x)); }
+          if (p.y < 0 || p.y > H) { p.vy *= -1; p.y = Math.max(0, Math.min(H, p.y)); }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(140, 109, 63, 0.55)";
+          ctx.fill();
+        }
 
-      // Icosahedron with subdivisions for smooth displacement
-      geometry = new THREE.IcosahedronGeometry(1.5, 48);
-      basePositions = geometry.attributes.position.array.slice(0);
+        for (i = 0; i < particles.length; i++) {
+          a = particles[i];
+          for (j = i + 1; j < particles.length; j++) {
+            b = particles[j];
+            dx = a.x - b.x; dy = a.y - b.y;
+            d = Math.sqrt(dx * dx + dy * dy);
+            if (d < MAXD) {
+              ctx.strokeStyle = "rgba(23, 21, 15, " + ((1 - d / MAXD) * 0.20) + ")";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+          dx = a.x - mouseP.x; dy = a.y - mouseP.y;
+          d = Math.sqrt(dx * dx + dy * dy);
+          if (d < MAXD * 1.5) {
+            ctx.strokeStyle = "rgba(140, 109, 63, " + ((1 - d / (MAXD * 1.5)) * 0.4) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(mouseP.x, mouseP.y);
+            ctx.stroke();
+          }
+        }
+        rafId = requestAnimationFrame(draw);
+      }
 
-      // Glass-like material — warm espresso tone, subtle sheen
-      var material = new THREE.MeshPhysicalMaterial({
-        color: 0x2a2620,
-        metalness: 0.1,
-        roughness: 0.18,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.25,
-        reflectivity: 0.6,
-        transmission: 0.35,
-        ior: 1.35
+      function start() { if (!rafId) { rafId = requestAnimationFrame(draw); } }
+      function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+
+      window.addEventListener("resize", sizeCanvas);
+      window.addEventListener("pointermove", function (e) {
+        var r = canvas.getBoundingClientRect();
+        mouseP.x = e.clientX - r.left;
+        mouseP.y = e.clientY - r.top;
+      });
+      window.addEventListener("pointerleave", function () { mouseP.x = -9999; mouseP.y = -9999; });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { stop(); } else { start(); }
       });
 
-      mesh = new THREE.Mesh(geometry, material);
-      scene.add(mesh);
-
-      // Lighting — warm gold key + soft fill
-      var key = new THREE.DirectionalLight(0xffffff, 1.6);
-      key.position.set(3, 4, 5);
-      scene.add(key);
-
-      var goldLight = new THREE.PointLight(0x8C6D3F, 2.4, 20);
-      goldLight.position.set(-4, -2, 3);
-      scene.add(goldLight);
-
-      var rim = new THREE.PointLight(0xF7F5F1, 1.4, 20);
-      rim.position.set(2, -3, -4);
-      scene.add(rim);
-
-      scene.add(new THREE.AmbientLight(0xF7F5F1, 0.5));
-
-      resize();
-      window.addEventListener("resize", resize);
-      window.addEventListener("pointermove", onPointerMove);
-
-      animate();
+      sizeCanvas();
+      start();
     }
 
-    function resize() {
-      var w = canvas.clientWidth || canvas.offsetWidth;
-      var h = canvas.clientHeight || canvas.offsetHeight;
-      if (!w || !h) { return; }
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+    /* ---------- Project card 3D hover-tilt ---------- */
+    if (!prefersReduced && window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".project-row").forEach(function (row) {
+        row.addEventListener("pointermove", function (e) {
+          var r = row.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          row.style.transform =
+            "perspective(1200px) rotateX(" + (-py * 4) + "deg) rotateY(" + (px * 5) + "deg) translateY(-4px)";
+        });
+        row.addEventListener("pointerleave", function () {
+          row.style.transition = "transform 0.5s cubic-bezier(0.22,1,0.36,1)";
+          row.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+          window.setTimeout(function () { row.style.transition = ""; }, 520);
+        });
+      });
     }
-
-    function onPointerMove(e) {
-      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    }
-
-    function displace(t) {
-      var pos = geometry.attributes.position.array;
-      var v = new THREE.Vector3();
-      for (var i = 0; i < pos.length; i += 3) {
-        v.set(basePositions[i], basePositions[i + 1], basePositions[i + 2]);
-        var len = v.length();
-        v.normalize();
-        // Layered sine-wave displacement (no noise lib dependency)
-        var d =
-          0.18 * Math.sin(v.x * 3.0 + t * 0.9) +
-          0.14 * Math.sin(v.y * 4.0 + t * 0.7) +
-          0.10 * Math.sin(v.z * 5.0 + t * 1.1) +
-          0.06 * Math.sin((v.x + v.y + v.z) * 6.0 + t * 1.4);
-        var s = len + d;
-        pos[i] = v.x * s;
-        pos[i + 1] = v.y * s;
-        pos[i + 2] = v.z * s;
-      }
-      geometry.attributes.position.needsUpdate = true;
-      geometry.computeVertexNormals();
-    }
-
-    function animate() {
-      frameId = requestAnimationFrame(animate);
-      var t = performance.now() * 0.001;
-
-      displace(t);
-
-      // Slow base rotation
-      mesh.rotation.y += 0.0022;
-      mesh.rotation.z = Math.sin(t * 0.2) * 0.06;
-
-      // Lerped mouse-parallax drift toward cursor
-      target.x += (mouse.y * 0.35 - target.x) * 0.04;
-      target.y += (mouse.x * 0.5 - target.y) * 0.04;
-      mesh.rotation.x = target.x;
-      mesh.position.x = target.y * 0.4;
-      mesh.position.y = -target.x * 0.3;
-
-      renderer.render(scene, camera);
-    }
-
-    // Pause rendering when tab hidden / hero off-screen (performance)
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        if (frameId) cancelAnimationFrame(frameId);
-      } else {
-        animate();
-      }
-    });
-
-    init();
   })();
   </script>
 </body>
