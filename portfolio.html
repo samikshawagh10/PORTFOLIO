@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Samiksha — Frontend Developer & AI/ML Builder</title>
+<meta name="description" content="Portfolio of Samiksha — frontend developer and AI/ML builder working with React, Next.js, Python, FastAPI, Claude, LangChain, RAG and computer vision." />
+
+<!-- Fonts: Fraunces (serif, italic accents) + Inter (grotesk body/UI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --paper: #F7F5F1;      /* warm off-white base */
+    --espresso: #17150F;   /* deep espresso text / dark sections */
+    --gold: #8C6D3F;       /* muted gold — the ONLY accent */
+    --paper-tint: #EFEBE3; /* subtle hover tint */
+    --line: rgba(23, 21, 15, 0.12);
+    --line-inv: rgba(247, 245, 241, 0.14);
+    --serif: "Fraunces", Georgia, serif;
+    --grotesk: "Inter", system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--espresso);
+    font-family: var(--grotesk);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--paper); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .serif { font-family: var(--serif); font-weight: 400; }
+  .accent { color: var(--gold); font-style: italic; }
+  em { font-style: italic; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    mix-blend-mode: difference;
+    padding: 26px 0;
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .logo em { color: #fff; }
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    position: relative;
+    padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: #fff;
+    transition: width 0.4s var(--ease);
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px; height: 1.5px;
+    background: #fff;
+    transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  #blob-canvas {
+    position: absolute;
+    top: 0; right: -6%;
+    width: 62%;
+    height: 100%;
+    z-index: 0;
+    transition: opacity 0.8s ease;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 120px 0;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 34px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 34px;
+  }
+  .hero p.intro {
+    font-size: 1.05rem;
+    max-width: 460px;
+    color: rgba(23, 21, 15, 0.72);
+    margin-bottom: 44px;
+  }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn {
+    font-family: var(--grotesk);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    padding: 15px 32px;
+    border-radius: 100px;
+    cursor: pointer;
+    border: 1px solid var(--espresso);
+    transition: background-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .btn-primary {
+    background: var(--espresso);
+    color: var(--paper);
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--espresso);
+  }
+  .btn-ghost:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ============ SECTION SHELL ============ */
+  section { position: relative; }
+  .section-pad { padding: 130px 0; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--grotesk);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(23, 21, 15, 0.5);
+    margin-bottom: 70px;
+  }
+  .section-head .num { color: var(--gold); }
+  .section-head .bar {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 10px;
+  }
+
+  /* ============ INFO / ABOUT ============ */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+  }
+  .info-narrative h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .info-narrative p {
+    color: rgba(23, 21, 15, 0.72);
+    margin-bottom: 20px;
+    max-width: 480px;
+  }
+  .skill-group { margin-bottom: 40px; }
+  .skill-group h3 {
+    font-family: var(--grotesk);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(23, 21, 15, 0.45);
+    margin-bottom: 18px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: rgba(23, 21, 15, 0.8);
+    transition: color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .tag:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ============ PROJECTS ============ */
+  .project-row {
+    display: grid;
+    grid-template-columns: 60px 1.3fr 1.6fr auto;
+    align-items: center;
+    gap: 30px;
+    padding: 34px 24px;
+    margin: 0 -24px;
+    border-top: 1px solid var(--line);
+    border-radius: 14px;
+    transition: background-color 0.45s var(--ease), transform 0.45s var(--ease);
+  }
+  .project-row:last-child { border-bottom: 1px solid var(--line); }
+  .project-row:hover {
+    background: var(--paper-tint);
+    transform: translateX(10px);
+  }
+  .project-row .idx {
+    font-size: 13px;
+    color: var(--gold);
+    font-family: var(--grotesk);
+  }
+  .project-row .p-name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    letter-spacing: -0.01em;
+  }
+  .project-row .p-desc {
+    color: rgba(23, 21, 15, 0.6);
+    font-size: 0.98rem;
+  }
+  .project-row .p-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .p-tags span {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(23, 21, 15, 0.5);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-outer { padding: 0; }
+  .testimonials {
+    background: var(--espresso);
+    color: var(--paper);
+    border-radius: 34px;
+    padding: 110px 70px;
+  }
+  .testimonials .section-head { color: rgba(247,245,241,0.5); }
+  .testimonials .section-head .bar { background: var(--line-inv); }
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .quote-card {
+    padding: 0 40px;
+    border-left: 1px solid var(--line-inv);
+  }
+  .quote-card:first-child { padding-left: 0; border-left: none; }
+  .quote-card blockquote {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+  .quote-card .who {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .quote-card .who .name { color: var(--paper); }
+  .quote-card .who .role { color: rgba(247,245,241,0.5); }
+
+  /* ============ CONNECT ============ */
+  .connect { text-align: center; }
+  .connect .eyebrow { justify-content: center; }
+  .connect h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin-bottom: 44px;
+  }
+  .connect .cta-row { justify-content: center; }
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 60px;
+  }
+  .socials a {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(23, 21, 15, 0.55);
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .socials a:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 44px 0;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(23, 21, 15, 0.5);
+  }
+  footer .f-name { font-family: var(--serif); font-style: italic; }
+
+  /* ============ REVEAL ANIMATION ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .nav-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      inset: 0;
+      background: var(--espresso);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease);
+      mix-blend-mode: normal;
+    }
+    .nav-links.open { transform: translateX(0); }
+    .nav-links a { font-size: 22px; font-family: var(--serif); }
+    nav.menu-open { mix-blend-mode: normal; }
+    nav.menu-open .nav-toggle span { background: #fff; }
+
+    #blob-canvas {
+      width: 100%;
+      right: 0;
+      top: -6%;
+      height: 62%;
+      opacity: 0.5;
+    }
+    .hero-inner { padding: 150px 0 90px; }
+    .section-pad { padding: 90px 0; }
+    .info-grid { grid-template-columns: 1fr; gap: 56px; }
+
+    .project-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 26px 18px;
+      margin: 0 -18px;
+    }
+    .project-row:hover { transform: none; }
+    .project-row .p-tags { justify-content: flex-start; }
+
+    .testimonials { padding: 70px 30px; border-radius: 24px; }
+    .quote-grid { grid-template-columns: 1fr; gap: 44px; }
+    .quote-card { padding: 0; border-left: none; border-top: 1px solid var(--line-inv); padding-top: 34px; }
+    .quote-card:first-child { border-top: none; padding-top: 0; }
+
+    footer .wrap { flex-direction: column; gap: 10px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+    #blob-canvas { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav" data-testid="main-nav">
+    <div class="wrap">
+      <a href="#top" class="logo" data-testid="nav-logo">Samiksha<em>.</em></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#info" data-testid="nav-info">Info</a></li>
+        <li><a href="#projects" data-testid="nav-projects">Projects</a></li>
+        <li><a href="#testimonials" data-testid="nav-testimonials">Testimonials</a></li>
+        <li><a href="#connect" data-testid="nav-connect">Connect</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" data-testid="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top" data-testid="hero-section">
+    <canvas id="blob-canvas" data-testid="hero-blob"></canvas>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="eyebrow">Frontend Developer &amp; AI / ML Builder</div>
+        <h1>I craft <span class="accent">calm</span> interfaces and <span class="accent">intelligent</span> systems that feel effortless.</h1>
+        <p class="intro">Samiksha — building with React, Next.js and Python. From polished front-ends to RAG pipelines and computer vision, I connect thoughtful design to the models behind it.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary" data-testid="hero-cta-projects">View Projects</a>
+          <a href="#connect" class="btn btn-ghost" data-testid="hero-cta-connect">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INFO / ABOUT -->
+  <section class="section-pad" id="info" data-testid="info-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="num">01</span><span>—</span><span>Info</span><span class="bar"></span>
+      </div>
+      <div class="info-grid">
+        <div class="info-narrative reveal">
+          <h2>I sit between <em class="accent">design</em> and <em class="accent">machine learning</em> — comfortable in a component tree and a training loop alike.</h2>
+          <p>My work lives at the intersection of interface and intelligence. I care about the small details of an interaction as much as the accuracy of a model, and I believe the best AI products hide their complexity behind something quiet and human.</p>
+          <p>Recently I've been shipping RAG-powered assistants, computer-vision tooling and fast, accessible front-ends — always aiming for that effortless feeling where everything just works.</p>
+        </div>
+        <div class="info-skills reveal">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind</span>
+              <span class="tag">Framer Motion</span>
+              <span class="tag">Accessibility</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>AI / ML</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Claude API</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">RAG</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <div class="tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Git</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Vercel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section-pad" id="projects" data-testid="projects-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="num">02</span><span>—</span><span>Projects</span><span class="bar"></span>
+      </div>
+
+      <a class="project-row reveal" href="#" data-testid="project-row-1">
+        <span class="idx">01</span>
+        <span class="p-name">Atlas — RAG Knowledge Assistant</span>
+        <span class="p-desc">A retrieval-augmented chat layer over private docs, with cited answers and streaming responses.</span>
+        <span class="p-tags"><span>LangChain</span><span>Claude</span><span>FastAPI</span></span>
+      </a>
+
+      <a class="project-row reveal" href="#" data-testid="project-row-2">
+        <span class="idx">02</span>
+        <span class="p-name">Lumen — Vision QA Dashboard</span>
+        <span class="p-desc">Real-time defect detection pipeline with a calm review interface for annotators.</span>
+        <span class="p-tags"><span>TensorFlow</span><span>OpenCV</span><span>Next.js</span></span>
+      </a>
+
+      <a class="project-row reveal" href="#" data-testid="project-row-3">
+        <span class="idx">03</span>
+        <span class="p-name">Draft — AI Writing Studio</span>
+        <span class="p-desc">A minimal editor with inline model suggestions, tone controls and versioned history.</span>
+        <span class="p-tags"><span>React</span><span>Claude</span><span>Streamlit</span></span>
+      </a>
+
+      <a class="project-row reveal" href="#" data-testid="project-row-4">
+        <span class="idx">04</span>
+        <span class="p-name">Pulse — Analytics Front-End</span>
+        <span class="p-desc">Accessible, fast dashboard framework with server components and smooth data transitions.</span>
+        <span class="p-tags"><span>Next.js</span><span>TypeScript</span><span>Python</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad testimonials-outer" id="testimonials" data-testid="testimonials-section">
+    <div class="wrap">
+      <div class="testimonials reveal">
+        <div class="section-head">
+          <span class="num">03</span><span>—</span><span>Testimonials</span><span class="bar"></span>
+        </div>
+        <div class="quote-grid">
+          <div class="quote-card">
+            <blockquote>“Samiksha turned a vague AI idea into a product that felt obvious. Rare to find design taste and ML depth in one person.”</blockquote>
+            <div class="who"><span class="name">Alex Rivera</span><span class="role"> · Product Lead, Northwind</span></div>
+          </div>
+          <div class="quote-card">
+            <blockquote>“The front-end was flawless and the RAG pipeline just worked. Shipped ahead of schedule and beautifully polished.”</blockquote>
+            <div class="who"><span class="name">Priya Menon</span><span class="role"> · CTO, Fold Labs</span></div>
+          </div>
+          <div class="quote-card">
+            <blockquote>“Calm, precise, and genuinely thoughtful about the user. Our team learned a lot just watching her work.”</blockquote>
+            <div class="who"><span class="name">Daniel Okafor</span><span class="role"> · Design Director, Ember</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="section-pad connect" id="connect" data-testid="connect-section">
+    <div class="wrap">
+      <div class="eyebrow reveal">Let's build something</div>
+      <h2 class="reveal">Have a project that needs <span class="accent">care</span>? Let's talk.</h2>
+      <div class="cta-row reveal">
+        <a href="mailto:hello@samiksha.dev" class="btn btn-primary" data-testid="connect-email-btn">hello@samiksha.dev</a>
+        <a href="#top" class="btn btn-ghost" data-testid="connect-top-btn">Back to top</a>
+      </div>
+      <div class="socials reveal">
+        <a href="https://github.com" target="_blank" rel="noopener" data-testid="social-github">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" data-testid="social-linkedin">LinkedIn</a>
+        <a href="https://x.com" target="_blank" rel="noopener" data-testid="social-x">X / Twitter</a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener" data-testid="social-dribbble">Dribbble</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-testid="footer">
+    <div class="wrap">
+      <span class="f-name">Samiksha</span>
+      <span>© <span id="year"></span> — Designed &amp; built with restraint.</span>
+    </div>
+  </footer>
+
+  <!-- Three.js (CDN) for the single hero blob only -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Footer year ---------- */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ---------- Mobile nav ---------- */
+    var nav = document.getElementById("nav");
+    var navToggle = document.getElementById("navToggle");
+    var navLinks = document.getElementById("navLinks");
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      nav.classList.remove("menu-open");
+    }
+    navToggle.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      nav.classList.toggle("menu-open", open);
+    });
+    navLinks.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+
+    /* ---------- IntersectionObserver reveals ---------- */
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+    }
+
+    /* ---------- The single 3D blob ---------- */
+    var canvas = document.getElementById("blob-canvas");
+    if (prefersReduced || !window.THREE || !canvas) { return; }
+
+    var renderer, scene, camera, mesh, geometry, basePositions, frameId;
+    var mouse = { x: 0, y: 0 };
+    var target = { x: 0, y: 0 };
+
+    function init() {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = 5.2;
+
+      // Icosahedron with subdivisions for smooth displacement
+      geometry = new THREE.IcosahedronGeometry(1.5, 48);
+      basePositions = geometry.attributes.position.array.slice(0);
+
+      // Glass-like material — warm espresso tone, subtle sheen
+      var material = new THREE.MeshPhysicalMaterial({
+        color: 0x2a2620,
+        metalness: 0.1,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.25,
+        reflectivity: 0.6,
+        transmission: 0.35,
+        thickness: 1.4,
+        ior: 1.35
+      });
+
+      mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+
+      // Lighting — warm gold key + soft fill
+      var key = new THREE.DirectionalLight(0xffffff, 1.6);
+      key.position.set(3, 4, 5);
+      scene.add(key);
+
+      var goldLight = new THREE.PointLight(0x8C6D3F, 2.4, 20);
+      goldLight.position.set(-4, -2, 3);
+      scene.add(goldLight);
+
+      var rim = new THREE.PointLight(0xF7F5F1, 1.4, 20);
+      rim.position.set(2, -3, -4);
+      scene.add(rim);
+
+      scene.add(new THREE.AmbientLight(0xF7F5F1, 0.5));
+
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("pointermove", onPointerMove);
+
+      animate();
+    }
+
+    function resize() {
+      var w = canvas.clientWidth || canvas.offsetWidth;
+      var h = canvas.clientHeight || canvas.offsetHeight;
+      if (!w || !h) { return; }
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    function onPointerMove(e) {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }
+
+    function displace(t) {
+      var pos = geometry.attributes.position.array;
+      var v = new THREE.Vector3();
+      for (var i = 0; i < pos.length; i += 3) {
+        v.set(basePositions[i], basePositions[i + 1], basePositions[i + 2]);
+        var len = v.length();
+        v.normalize();
+        // Layered sine-wave displacement (no noise lib dependency)
+        var d =
+          0.18 * Math.sin(v.x * 3.0 + t * 0.9) +
+          0.14 * Math.sin(v.y * 4.0 + t * 0.7) +
+          0.10 * Math.sin(v.z * 5.0 + t * 1.1) +
+          0.06 * Math.sin((v.x + v.y + v.z) * 6.0 + t * 1.4);
+        var s = len + d;
+        pos[i] = v.x * s;
+        pos[i + 1] = v.y * s;
+        pos[i + 2] = v.z * s;
+      }
+      geometry.attributes.position.needsUpdate = true;
+      geometry.computeVertexNormals();
+    }
+
+    function animate() {
+      frameId = requestAnimationFrame(animate);
+      var t = performance.now() * 0.001;
+
+      displace(t);
+
+      // Slow base rotation
+      mesh.rotation.y += 0.0022;
+      mesh.rotation.z = Math.sin(t * 0.2) * 0.06;
+
+      // Lerped mouse-parallax drift toward cursor
+      target.x += (mouse.y * 0.35 - target.x) * 0.04;
+      target.y += (mouse.x * 0.5 - target.y) * 0.04;
+      mesh.rotation.x = target.x;
+      mesh.position.x = target.y * 0.4;
+      mesh.position.y = -target.x * 0.3;
+
+      renderer.render(scene, camera);
+    }
+
+    // Pause rendering when tab hidden / hero off-screen (performance)
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (frameId) cancelAnimationFrame(frameId);
+      } else {
+        animate();
+      }
+    });
+
+    init();
+  })();
+  </script>
+</body>
+</html>
