@@ -28,3 +28,11 @@ glass blob in hero. Plain HTML/CSS/JS, no build step, Three.js via CDN.
 ## Backlog / Next
 - P1: Replace placeholder content (projects, testimonials, email, socials) with real data
 - P2: Optional resume/CV download button; project detail links; contact form
+
+## Update 2 (2025) — Aesthetic & functional revamp
+- Removed Three.js glass blob; hero now uses a vanilla-canvas particle network (gold nodes + espresso links, cursor-linked). No CDN deps.
+- Nav: frosted-glass backboard (rgba paper + backdrop-blur + border + shadow), espresso legible text (replaced mix-blend-difference).
+- Projects now open in a NEW TAB -> new standalone /project.html?p=<slug> (data-driven: atlas/lumen/draft/pulse).
+- Depth added: drop shadows on cards/testimonials/primary btn + subtle JS 3D hover-tilt (rotateX/rotateY) on project cards.
+- Hero layout stabilized (contain: layout paint) — 0px shift verified.
+- Tested: testing_agent_v3 iteration_2 -> 100% frontend pass, 0 console errors.
