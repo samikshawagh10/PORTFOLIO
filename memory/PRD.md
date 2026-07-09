@@ -1,0 +1,30 @@
+# Samiksha Portfolio — PRD
+
+## Original Problem Statement
+Interactive single-file portfolio for Samiksha (frontend developer & AI/ML builder).
+Chic/minimal/3D aesthetic: warm off-white base (#F7F5F1), espresso text (#17150F),
+muted gold accent (#8C6D3F). Fraunces (serif) + Inter (grotesk). One signature Three.js
+glass blob in hero. Plain HTML/CSS/JS, no build step, Three.js via CDN.
+
+## Architecture
+- Single standalone file, no framework/backend/DB.
+- Deliverable: /app/portfolio.html (portable) + served at /app/frontend/public/portfolio.html
+- Preview URL: <REACT_APP_BACKEND_URL>/portfolio.html
+- Three.js r128 (CDN) — IcosahedronGeometry + layered sine-wave vertex displacement,
+  MeshPhysicalMaterial (transmission glass), lerped mouse-parallax drift.
+
+## Implemented (2025)
+- Fixed nav (mix-blend-difference) + mobile hamburger fullscreen menu
+- Hero: eyebrow, serif headline w/ gold italic accents, intro, 2 CTAs, blob canvas
+- 01 Info: numbered header, 2-col narrative + skill pill groups (Frontend/AI-ML/Tools)
+- 02 Projects: 4 numbered rows, serif names, tech tags, hover tint + shift
+- 03 Testimonials: dark inverted rounded section, 3-col hairline-separated quotes
+- 04 Connect: centered serif w/ gold italic, mailto CTA, back-to-top, 4 socials
+- Footer: name + auto year
+- IntersectionObserver fade-up reveals; respects prefers-reduced-motion (disables blob+reveals)
+- Fully responsive (nav collapses, rows stack, blob shrinks/fades)
+- Tested: testing_agent_v3 iteration_1 -> 100% frontend pass, 0 console errors
+
+## Backlog / Next
+- P1: Replace placeholder content (projects, testimonials, email, socials) with real data
+- P2: Optional resume/CV download button; project detail links; contact form
