@@ -1,0 +1,72 @@
+{
+  "summary": "Tested iteration_4 rebrand of /portfolio.html (Corporate Minimalist / Premium Agency). 9/10 test areas PASS with 0 console errors and 0 page errors on both 1920px and 390px viewports. (T1) Page loads clean; no <canvas>, no THREE.js, no external animation lib scripts. (T2) Hero h1 = 'Architecting high-performance digital solutions for the modern enterprise.' — contains 'Architecting' and 'modern enterprise'; [data-testid=hero-visual] is present and contains an <svg> geometric render (stacked isometric platforms + gold dashed ascension line); [data-testid=hero-cta-services] click scrolls #services to top=0; [data-testid=hero-cta-connect] click scrolls #connect to top=356; .hero-stats visible with mono numbers 40+ / 99% / 6yrs. (T3) [data-testid=main-nav] is position:fixed with backdrop-filter='saturate(1.5) blur(14px)' and bg=rgba(248,250,252,0.7) (light glass); nav-info/nav-services/nav-testimonials/nav-connect all scroll their target sections to viewport top (0, 0, 0, 356). (T4) [data-testid=services-section] kicker text = '02 — Services & Capabilities'; exactly 4 service cards mapped correctly: card1/portal='Enterprise Business Portal', card2/shop='E-Commerce Storefront', card3/landing='Corporate Landing Page', card4/dashboard='Interactive Data Dashboard'; each card contains a CSS .mock and short focus line. (T5) Slide-up modal core: for all 4 cards, clicking does NOT navigate — window.location.pathname stays '/portfolio.html' and context.pages length stays 1; #sheetOverlay gains class 'open'; [data-testid=service-modal-title] shows the correct per-card title; #sheetProblem non-empty (~137–170 chars); #sheetFeatures has exactly 4 <li> per card with correct copy; #sheetStack renders 5 chips; [data-testid=service-modal-cta] text = 'Request a similar solution'; document.body.style.overflow = 'hidden' while open, '' when closed. NO raw code: 0 <pre>, 0 <code>, 0 span.code-line inside #sheetOverlay for every card. (T6) Keyboard a11y: focusing service-card-2 and pressing Enter opens the modal with title 'E-Commerce Storefront' (role='button', tabindex='0' confirmed in DOM). (T7) All three close paths verified: X button (card1), Escape key (card2), backdrop click (card3) — each removes 'open' and restores body.style.overflow=''. Clicking the CTA on card1 also closes the modal and navigates to #connect (hash=#connect, connect_top=356). (T8) Reopen swap: open card1 -> title 'Enterprise Business Portal' -> close -> open card3 -> title becomes 'Corporate Landing Page' (content correctly re-injected). (T9) Regression: 8/8 .reveal elements gain 'in' after scroll; #testimonials contains 3 .quote-card; connect email = 'mailto:hello@samiksha.dev', back-to-top href='#top', all 4 socials present (github/linkedin/x/dribbble), footer #year renders '2026'. (T10a) Responsive 1920px: .services-grid grid-template-columns = '547px 547px' (2 cols). (T10a-stability) hero h1 top is IDENTICAL between initial load and 3s later (0.00px shift — no layout sag). (T10b) 390px: [data-testid=nav-toggle] visible; .services-grid = '346px' (1 col); slide-up modal single-column (grid-template-columns='390px'), left=0 right=390 width=390 vw=390, document has no horizontal overflow. HOWEVER, the mobile hamburger menu is NOT fullscreen — see the critical bug below.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Mobile hamburger menu (#navLinks.open at width<=760)",
+        "issue": "The 'fullscreen slate menu' is CLIPPED to the height of the top nav bar (~66px) instead of covering the full viewport (844px). Root cause: the parent <nav> element has `backdrop-filter: saturate(1.5) blur(14px)`. Per CSS spec, an element with backdrop-filter forms a *containing block* for fixed-position descendants. Because `#navLinks` is styled `position: fixed; inset: 0;` and lives INSIDE <nav>, its 'fixed' anchoring is relative to the nav (~66px tall), not the viewport. Measured with nav-toggle open at 390x844: ul.getBoundingClientRect() = {x:0, y:0, w:390, h:65.69}; nav-info link rect top=-71.16 (rendered ABOVE the viewport, invisible); nav-connect ('Start a project') top=102.84 (rendered BELOW the 66px slate strip, floating over the hero — no slate background behind it). Visually, only 'Services' and 'Clients' are readable inside the tiny slate bar; 'Studio' overflows above off-screen and 'Start a project' floats disconnected below. This violates the spec: 'nav collapses to hamburger opening a FULLSCREEN slate menu with white legible links (incl. Start a project)'.",
+        "selector": "nav#nav (backdrop-filter) + ul#navLinks (position:fixed; inset:0)",
+        "priority": "HIGH",
+        "fix_suggestions": [
+          "Option A (recommended, minimal): move the glass effect off the <nav> element and onto a pseudo-element or an inner wrapper. E.g. change `nav { backdrop-filter: ... }` to `nav::before { content:''; position:absolute; inset:0; backdrop-filter: saturate(1.5) blur(14px); background: rgba(248,250,252,0.7); z-index:-1; }` and remove backdrop-filter/bg from `nav` itself. This eliminates the containing-block trap without changing markup.",
+          "Option B: keep glass on <nav> but move `#navLinks` OUT of <nav> in the DOM (render it as a sibling of <nav>) so its `position:fixed` re-anchors to the viewport.",
+          "Option C: on the mobile media query only, add `body.menu-open { overflow: hidden; }` and use `position: fixed` on a NEW overlay wrapper that is a direct child of <body>."
+        ]
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_4.json"],
+  "action_items": [
+    "Fix the mobile hamburger menu clipping bug: the fullscreen slate menu is currently constrained to the ~66px nav bar because the parent <nav> has `backdrop-filter`, which creates a containing block for its fixed-positioned #navLinks child. Move the glass effect to a pseudo-element (nav::before) or move #navLinks outside <nav> so its `position:fixed; inset:0` anchors to the viewport."
+  ],
+  "critical_code_review_comments": [
+    "Excellent: modal content is fully injected from JS SERVICES map — no raw code, no <pre>/<code>/span.code-line anywhere in #sheetOverlay for any of the 4 keys (portal/shop/landing/dashboard). Complies exactly with the 'NO raw code' rebrand requirement.",
+    "Service cards use `role='button'` + `tabindex='0'` and both click AND keydown(Enter/Space) handlers — good keyboard a11y. Verified Enter opens modal.",
+    "Modal close paths are all guarded correctly: Escape only fires when overlay has 'open' class; backdrop close only fires when `e.target === overlay` (not on sheet children) — clean event delegation.",
+    "openSheet() saves lastFocused and closeSheet() restores focus — good for screen-reader users.",
+    "Layout stability is near-perfect: hero h1 top shows 0.00px shift between load and 3s later at 1920px (no canvas/rAF to cause reflow after the neural element was removed).",
+    "Palette compliance: verified var --paper #F8FAFC / --slate #0F172A / --blue #2563EB / --gold #D4AF37 rendered correctly (glass nav bg rgba(248,250,252,0.7), blue accent in .hl / eyebrow, gold in svg accent + ::before dot).",
+    "CRITICAL: `backdrop-filter` on <nav> creates a containing block that breaks the mobile fullscreen menu (fixed positioning). This is a well-known but easy-to-miss CSS pitfall — see fix suggestions in ui_bugs[0].",
+    "Minor UX: Mobile menu closes on link click via closeMenu() bound to every nav-link <a> — good — but because the panel is currently clipped, users on 390px never actually see the intended fullscreen experience even though the click handler works.",
+    "The `.reveal` observer unobserves after first intersection — efficient, no leaks. All 8 reveal targets gain 'in' after scroll to bottom."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "90% (9/10 test areas pass; 1 critical mobile-menu UI bug)"},
+  "test_credentials": "N/A - static page, no auth",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Tested at https://ai-frontend-lab.preview.emergentagent.com/portfolio.html on 1920x1080 and 390x844. All 10 iteration_4 requirements verified except the mobile fullscreen menu which is CLIPPED to ~66px due to backdrop-filter creating a containing block on <nav>. To re-test the fix: (1) load at 390x844, click [data-testid=nav-toggle], measure `document.getElementById('navLinks').getBoundingClientRect()` — expect width=390 height≈844 (currently height=65.69). (2) Verify all 4 nav links have rect.top >= 0 and rect.bottom <= 844 (currently nav-info top=-71.16 which is offscreen, and nav-connect top=102.84 which is BELOW the slate panel). (3) Verify link colors remain rgb(255,255,255) on rgb(15,23,42) slate bg. All other tests are stable and can be re-run using the two Playwright scripts already executed (T5–T9 modal + regression, T10 responsive).",
+  "detailed_test_results": {
+    "test1_no_canvas_no_three": "PASS - has_canvas=False, has_three=False, 0 console errors, 0 page errors",
+    "test2_hero": "PASS - h1 contains 'Architecting' and 'modern enterprise'; [data-testid=hero-visual] present with <svg>; view-services CTA scrolls #services to top=0; start-project CTA scrolls #connect to top=356; .hero-stats visible",
+    "test3_glass_nav": "PASS - position:fixed, backdrop-filter='saturate(1.5) blur(14px)', bg=rgba(248,250,252,0.7); nav-info->#info top=0, nav-services->#services top=0, nav-testimonials->#testimonials top=0, nav-connect->#connect top=356",
+    "test4_services_section": "PASS - kicker='02 — Services & Capabilities'; 4 cards with correct titles and data-service keys and .mock elements",
+    "test5_modal_open_all_cards": "PASS - card1(Enterprise Business Portal, 4 feat, 5 stack), card2(E-Commerce Storefront, 4 feat, 5 stack), card3(Corporate Landing Page, 4 feat, 5 stack), card4(Interactive Data Dashboard, 4 feat, 5 stack); all with CTA text='Request a similar solution'; ZERO <pre>/<code>/span.code-line inside modal for all 4; body.overflow='hidden' while open, '' when closed; window.location.pathname stays '/portfolio.html', context.pages stays 1",
+    "test6_keyboard_a11y": "PASS - focusing service-card-2 + Enter opens modal with correct title 'E-Commerce Storefront'; role='button', tabindex='0' on all cards",
+    "test7_close_paths": "PASS - X button (card1) closes + restores overflow; Escape (card2) closes + restores overflow; backdrop click (card3) closes + restores overflow; CTA click (card1) closes and navigates to #connect (hash=#connect, connect_top=356)",
+    "test8_reopen_swap": "PASS - open card1 title='Enterprise Business Portal' -> close -> open card3 title='Corporate Landing Page' (content re-injected correctly)",
+    "test9_regression": "PASS - 8/8 .reveal elements gain 'in' after scroll to bottom; 3 #testimonials .quote-card cards; email=mailto:hello@samiksha.dev; back-to-top=#top; 4 socials (github/linkedin/x/dribbble) present; year=2026",
+    "test10a_responsive_1920": "PASS - services-grid grid-template-columns='547px 547px' (2 columns); hero h1 top shift over 3s = 0.00px (no layout sag)",
+    "test10b_responsive_390_services_and_modal": "PASS - nav-toggle visible; services-grid='346px' (1 column); modal single-column (grid-template-columns='390px'), fully contained (left=0 right=390 width=390 vw=390), document has no horizontal overflow",
+    "test10c_responsive_390_hamburger_menu": "FAIL - mobile 'fullscreen slate menu' is clipped to 66px (only 'Services' & 'Clients' visible inside the slate strip). 'Studio' link rect top=-71.16 (above viewport), 'Start a project' rect top=102.84 (below slate strip, floating over hero). Root cause: <nav> has backdrop-filter which creates a containing block, so the fixed-positioned #navLinks anchors to <nav> (~66px) instead of the viewport (844px). Links still respond to clicks so navigation technically works, but the visual/UX requirement of a 'fullscreen slate menu with white legible links (incl. Start a project)' is not met."
+  },
+  "rca_of_the_issue": {
+    "bug": "Mobile hamburger menu is not fullscreen — clipped to ~66px (top nav bar height) instead of 844px viewport.",
+    "reproduction_steps": [
+      "1. Open https://ai-frontend-lab.preview.emergentagent.com/portfolio.html in a 390x844 viewport.",
+      "2. Click the hamburger button [data-testid='nav-toggle'].",
+      "3. Observe: only 'Services' and 'Clients' are visible inside a ~66px dark slate strip at the top. 'Studio' overflows above the viewport (invisible). 'Start a project' button appears BELOW the slate strip, floating over the light hero background — clearly outside the intended slate panel.",
+      "4. In DevTools, inspect #navLinks: computed position=fixed, inset=0, but getBoundingClientRect().height ≈ 65.69 (should be 844)."
+    ],
+    "root_cause": "CSS spec: an element with `backdrop-filter` (or `filter`, `transform`, `perspective`, `contain: paint`, etc.) becomes the containing block for its `position:fixed` descendants. `<nav>` has `backdrop-filter: saturate(1.5) blur(14px)` (line ~79-80 in portfolio.html). Its child `<ul id='navLinks'>` is styled `position: fixed; inset: 0;` in the mobile media query (lines 414-418) but re-anchors to <nav> instead of the viewport — hence height matches nav (~66px) not viewport (844px).",
+    "mitigation_steps": [
+      "Recommended: replace `nav { backdrop-filter: ...; background: ...; }` with a pseudo-element: `nav { position: fixed; ... /* no backdrop-filter, no bg */ } nav::before { content:''; position:absolute; inset:0; z-index:-1; background: rgba(248,250,252,0.7); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); }`. The pseudo-element gets the glass effect without making <nav> a containing block for its fixed descendants.",
+      "Alternative: move `<ul id='navLinks'>` out of `<nav>` so it becomes a direct child of `<body>` (or move it to a `<div class='mobile-menu-overlay'>` sibling). Then keep desktop styles in-nav via a separate nav-links element for wide viewports.",
+      "After fix, re-verify: ul#navLinks bounding rect should be 390x844; all 4 links should render at top>=0 and be readable on the slate bg."
+    ]
+  }
+}
