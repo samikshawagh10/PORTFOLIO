@@ -1,0 +1,38 @@
+{
+  "summary": "Verified iteration_3 upgrade of /portfolio.html: neural-network hero canvas + terminal-modal project cards + glass navbar + 3D tilt. ALL 8 test areas PASS with 0 console errors and 0 page errors on load. (1) Hero neural-network #hero-canvas [data-testid=hero-particles] 1920x1080, animates via rAF (pixel hash differs across 500ms samples), cursor perturbation confirmed (pixel hash differs after dispatching pointermove sweep through hero). No three.js loaded (0 external animation-lib scripts). (2) Glass navbar [data-testid=main-nav] position:fixed with backdrop-filter 'saturate(1.8) blur(20px)' (blur(20px) present as required), background rgba(247,245,241,0.6) alpha=0.6>0, nav link color rgb(23,21,15) dark/legible; clicking [data-testid=nav-projects] scrolls Projects section to top~0. (3) PROJECT CARD -> TERMINAL MODAL core behavior verified for ALL 4 rows: clicking row1..row4 does NOT navigate (URL only gains #projects hash from previous nav test, no new page/tab: context.pages stays 1) AND opens #termOverlay with class 'open'. Content matches: row1->'Atlas — RAG Knowledge Assistant' (SQL, contains CREATE TABLE, 97 highlight spans, 900 chars); row2->'Lumen — Vision QA Dashboard' (python, contains 'def ', 66 spans, 734 chars); row3->'Draft — AI Writing Studio' (python, contains 'FastAPI'/'async', 64 spans, 746 chars); row4->'Pulse — Analytics Front-End' (SQL, contains 'SELECT', 52 spans, 494 chars). document.body.style.overflow set to 'hidden' while modal open. (4) All 3 close paths tested: close button (row1), Escape (row2), backdrop click (row3) — each removes 'open' class and restores body.style.overflow to ''. (5) Reopen swap: opening row1 shows Atlas, closing, opening row2 shows 'Lumen — Vision QA Dashboard'; content swaps correctly. (6) 3D hover-tilt: pointermove on project-row-1 sets inline transform='perspective(1000px) rotateX(1deg) rotateY(1.4deg) translateY(-6px) scale(1.006)'; pointerleave resets to 'perspective(1000px) rotateX(0deg) rotateY(0deg)'. (7) Regression: 13/13 .reveal elements gain 'in' after scrolling (8 initially in-viewport, all 13 after scroll to connect); hero CTAs scroll to sections; connect email=mailto:hello@samiksha.dev, back-to-top=#top, 4 socials, footer year=2026; mobile 390px nav-toggle visible, navLinks slides from translateX(390) to translateX(0) on toggle, link color rgb(255,255,255) on rgb(23,21,15) dark overlay (legible), menu closes after clicking a nav link. (8) Layout stability: with scroll animation disabled, hero h1 top and CTA top are IDENTICAL (0.00px shift) between initial load and 3s after canvas init — canvas has 'contain: layout paint' so it cannot cause reflow. Modal centered at 1920 (hCenter offset=0.0px, 880px wide within 1920vw) and contained at 390 (left=24, right=366, width=342 within 390vw, no overflow).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Progressive enhancement: project cards remain semantic <a href='project.html?p=...'> so no-JS users still get the fallback page, while JS calls e.preventDefault() and opens the modal. Excellent accessibility pattern.",
+    "Canvas uses vanilla 2D API + requestAnimationFrame with sensible constants (COUNT clamped 30..84, spring damping 0.86, cursor repulsion falloff quadratic). Includes visibilitychange -> cancelAnimationFrame to stop drawing when tab hidden — good for battery.",
+    "hero container has 'contain: layout paint' which is why h1/CTA measured 0.00px shift even during heavy canvas animation — top-tier layout stability.",
+    "Terminal modal restores focus to lastFocused on close, sets aria-modal and aria-labelledby. Escape closes only when overlay is open (guarded).",
+    "Modal backdrop close only fires when e.target === overlay (not on window clicks) — clean event delegation without leaks.",
+    "highlight() tokeniser is a single regex with alternation for comment|string|kw|type|func|number and returns proper span classes; scales for both SQL (case-insensitive) and Python. No XSS risk since input is HTML-escaped first.",
+    "3D tilt handler has hover-media guard (matchMedia('(hover: hover)')) and prefers-reduced-motion respected — no jarring transforms on touch/reduced-motion users.",
+    "Consider: on very-narrow phones the terminal window uses max-height:90vh + overflow:auto for the body, which is fine, but could add a subtle scroll indicator; not blocking."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "test_credentials": "N/A - static page, no auth",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Tested at https://ai-frontend-lab.preview.emergentagent.com/portfolio.html. All 8 iteration_3 requirements verified: (1) neural-network hero canvas [data-testid=hero-particles] with spring physics + rAF animation + cursor reaction, no three.js, 0 errors. (2) Glass navbar backdrop-filter includes blur(20px), rgba background alpha=0.6>0, dark legible links, anchor nav still scrolls. (3) All 4 project rows open in-page terminal modal (NOT navigating to project.html — e.preventDefault fires), each with unique syntax-highlighted content: Atlas/SQL/CREATE TABLE, Lumen/py/def, Draft/py/FastAPI+async, Pulse/SQL/SELECT. Body overflow toggled to hidden. (4) Close via button, Escape, and backdrop click all work and restore body.style.overflow. (5) Reopen swaps content correctly. (6) 3D tilt: perspective(1000px) rotateX/rotateY inline transform on pointermove, resets to 0deg on pointerleave. (7) All 13 .reveal elements gain 'in'; CTAs, email mailto, 4 socials, year 2026, mobile 390 hamburger, layout stable 0.00px shift. project.html still exists as no-JS fallback (as documented in problem statement). No fixes were needed.",
+  "detailed_test_results": {
+    "test1_hero_canvas": "PASS - 1920x1080, rAF animating (pixel hash differs), cursor perturbation confirmed (hash differs after pointermove sweep), no three.js loaded, 0 console/page errors",
+    "test2_glass_navbar": "PASS - position:fixed, backdrop-filter=saturate(1.8) blur(20px), bg rgba(247,245,241,0.6) alpha=0.6, link color rgb(23,21,15); nav-projects click scrolls #projects to top=0.39",
+    "test3_project_modal_open": "PASS - row1(Atlas/SQL/CREATE TABLE/97 spans), row2(Lumen/py/def/66 spans), row3(Draft/py/FastAPI+async/64 spans), row4(Pulse/SQL/SELECT/52 spans); all with body.overflow=hidden; no navigation (context.pages=1)",
+    "test4_modal_close_paths": "PASS - close button (row1) removes 'open' + restores overflow=''; Escape (row2) same; backdrop click (row3) same",
+    "test5_reopen_swap": "PASS - row1 title='Atlas — RAG Knowledge Assistant' -> close -> row2 title='Lumen — Vision QA Dashboard'",
+    "test6_3d_tilt": "PASS - pointermove sets transform='perspective(1000px) rotateX(1deg) rotateY(1.4deg) translateY(-6px) scale(1.006)'; pointerleave resets to 'perspective(1000px) rotateX(0deg) rotateY(0deg)'",
+    "test7_regression": "PASS - 13/13 reveals in after scroll; email mailto:hello@samiksha.dev; back-to-top #top; 4 socials; year 2026; mobile-390 nav-toggle works, links white on dark, closes on link click",
+    "test8_layout_stability": "PASS - h1 top and CTA top show 0.00px shift over 3s post-load (contain:layout paint on .hero prevents canvas reflow); modal centered at 1920 (offset 0.0px) and contained at 390 (342px within 390vw, no overflow)"
+  }
+}
