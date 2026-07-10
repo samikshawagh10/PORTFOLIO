@@ -1,0 +1,43 @@
+{
+  "summary": "Iteration_5 follow-up to iteration_4 for /portfolio.html. ALL 11 test areas PASS with 0 console errors and 0 page errors. Previously HIGH mobile menu clipping bug is FIXED. Verified: (T1) [data-testid=nav-connect] computed background-color = rgb(37, 99, 235) — Precision Blue, no longer slate/black. (T2) Hero contains <canvas id='hero-canvas' data-testid='hero-visual'> (1920x1080), NO .hv-badge element; canvas actively animates via rAF — pixel diff detected over 700ms window; 0 console errors. (T3) h1 and section h2 computed font-family = '\"Bricolage Grotesque\", Inter, system-ui, sans-serif'; body still uses 'Inter, system-ui, -apple-system, sans-serif'. (T4) Clicking each of service-card-1..4 opens modal with EXACTLY 3 .mock preview images inside #sheetVisual (1 in .g-main + 2 in .g-thumbs); titles correctly mapped card1=Enterprise Business Portal, card2=E-Commerce Storefront, card3=Corporate Landing Page, card4=Interactive Data Dashboard; each has 4 Key Features li, 5 Tech Stack chips, non-empty Problem Solved paragraph (137-170 chars), CTA text='Request a similar solution'; ZERO <pre> or <code> tags anywhere in modal; body.style.overflow='hidden' while open. (T5) Close paths all functional: Escape closes and restores overflow=''; backdrop click closes; close button closes; keyboard Enter on focused card opens modal correctly; CTA click closes modal AND sets location.hash='#connect'. (T6) Regression: 3 testimonials, mailto:hello@samiksha.dev, back-to-top href='#top', 4 socials, footer year=2026. (T7) Hero CTAs: hero-cta-services scrolls #services to top≈0, hero-cta-connect scrolls #connect to top≈358. (T8) 1920px services-grid = '547px 547px' (2 cols). (T10 MOBILE FIX VERIFIED): At 390x844, clicking [data-testid=nav-toggle] opens fullscreen menu — #navLinks getBoundingClientRect = {top:0, left:0, width:390, height:844}. All 4 links visible with rgb(255,255,255) white text, nav-connect on rgb(37,99,235) blue bg. Clicking nav-services closes menu AND scrolls to #services (top≈0). Menu no longer clipped to 66px. (T11) 390px: services-grid = '346px' (1 col); modal on mobile has 3 mocks; no horizontal overflow.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_5.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "GREAT FIX: Mobile menu clipping resolved by moving backdrop-filter from <nav> to nav::before. #navLinks (position:fixed; inset:0) now correctly anchors to the viewport (844px tall), not the ~66px nav. All 4 nav links visible with correct white-on-slate legibility.",
+    "Hero canvas #hero-canvas animates via requestAnimationFrame — pixel diff detected over 700ms, indicating spring-based node motion is active. No console errors from the rAF loop or pointer events.",
+    "Typography hierarchy uses 'Bricolage Grotesque' for display headings and Inter for body — computed styles match spec exactly on both h1 and section h2.",
+    "Modal gallery mock content correctly injected via GALLERY[key] into #sheetVisual as .sheet-gallery > .g-main + .g-thumbs; exactly 3 .mock elements per service; ZERO raw code (<pre>/<code>) anywhere in modal for all 4 keys.",
+    "Nav CTA 'Start a project' background is now Precision Blue rgb(37,99,235) — matches new brand token --blue and remains blue on mobile fullscreen menu.",
+    "Modal close event handling remains clean: Escape / backdrop click / close button / CTA click all restore body.style.overflow='' and remove .open class.",
+    "Note: Canvas pixel diff over 700ms without pointer interaction is small (~146 channel changes) — nodes settle quickly at home positions. This is expected behavior for a spring network without cursor input. If richer ambient motion is desired, consider a subtle idle drift on node home positions.",
+    "Minor observation: hero.svg still exists (small icon svgs like CTA arrows are present under .hero) — the spec-forbidden .hv-badge / geometric-object SVG has been correctly removed, small utility SVGs (e.g. arrow icons) are fine."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100% (11/11 test areas pass; previously-HIGH mobile menu bug now fixed)"},
+  "test_credentials": "N/A - static page, no auth",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Tested at https://ai-frontend-lab.preview.emergentagent.com/portfolio.html on 1920x1080 and 390x844. All iteration_5 requirements PASS. Key numeric evidence: nav-connect bg=rgb(37,99,235); hero-canvas dims 1920x1080; canvas pixel diff over 700ms=146 (animated); h1 font-family='\"Bricolage Grotesque\", Inter, system-ui, sans-serif'; mobile menu rect={top:0,left:0,width:390,height:844}; all 4 mobile links visible; 3 mocks (1 g-main + 2 g-thumbs) per service card; 0 pre/code in modal; hash=#connect after CTA click; grid_desktop='547px 547px'; grid_mobile='346px'. No console/page errors on either viewport. No regression from iteration_4.",
+  "detailed_test_results": {
+    "T1_nav_cta_color": "PASS - [data-testid=nav-connect] computed background-color = rgb(37, 99, 235) — Precision Blue",
+    "T2_hero_canvas_no_badge": "PASS - <canvas id='hero-canvas' data-testid='hero-visual'> present (1920x1080); .hv-badge NOT present; canvas actively animates (pixel diff=146 over 700ms via rAF); 0 console errors",
+    "T3_fonts_bricolage": "PASS - h1 and h2 font-family='\"Bricolage Grotesque\", Inter, system-ui, sans-serif'; body='Inter, system-ui, -apple-system, sans-serif'",
+    "T4_service_modal_3_image_gallery": "PASS - all 4 cards: mocksCount=3 (1 g-main + 2 g-thumbs), features=4, stack=5, correct titles, non-empty problem, CTA='Request a similar solution', body.overflow='hidden', 0 pre/code",
+    "T5_close_paths_and_keyboard": "PASS - Escape closes + overflow=''; backdrop click closes; close button closes; Enter on focused card opens correct modal; CTA click closes AND sets hash=#connect",
+    "T6_regression": "PASS - 3 testimonials, mailto:hello@samiksha.dev, #top back-to-top, 4 socials, year=2026",
+    "T7_hero_ctas": "PASS - hero-cta-services scrolls #services top=0.47; hero-cta-connect scrolls #connect top=358",
+    "T8_desktop_grid_2col": "PASS - services-grid grid-template-columns='547px 547px'",
+    "T10_mobile_fullscreen_menu_FIX": "PASS (was HIGH FAILURE in iteration_4) - #navLinks bounding rect={top:0,left:0,width:390,height:844}; all 4 links visible with color=rgb(255,255,255); nav-connect bg=rgb(37,99,235); clicking nav-services closes menu (hasOpen=false) and scrolls #services to top=0.33",
+    "T11_mobile_responsive": "PASS - services-grid='346px' (1 col); modal on mobile has 3 mocks; no horizontal overflow",
+    "console_errors": "0",
+    "page_errors": "0"
+  },
+  "rca_of_the_issue": "N/A — previously-HIGH mobile menu clipping bug from iteration_4 (backdrop-filter on <nav> creating a containing block for fixed-positioned #navLinks) is now RESOLVED. Verified by measuring #navLinks getBoundingClientRect at 390x844 with menu open: height=844 (was 65.69), all 4 links have top>=0 and bottom<=844 (was: nav-info top=-71.16 offscreen, nav-connect top=102.84 floating below strip)."
+}

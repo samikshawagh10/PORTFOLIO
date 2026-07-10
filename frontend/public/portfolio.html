@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
 <style>
   :root {
@@ -26,6 +26,7 @@
     --line-2: rgba(15, 23, 42, 0.06);
     --line-inv: rgba(248, 250, 252, 0.12);
     --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --spring: cubic-bezier(0.16, 1.1, 0.3, 1);
@@ -75,14 +76,19 @@
     top: 0; left: 0; right: 0;
     z-index: 100;
     padding: 18px 0;
-    background: rgba(248, 250, 252, 0.7);
+  }
+  nav::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: rgba(248, 250, 252, 0.72);
     -webkit-backdrop-filter: saturate(150%) blur(14px);
     backdrop-filter: saturate(150%) blur(14px);
     border-bottom: 1px solid var(--line-2);
+    z-index: -1;
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; }
   .logo {
-    font-family: var(--sans);
+    font-family: var(--display);
     font-weight: 700;
     font-size: 18px;
     letter-spacing: -0.02em;
@@ -116,10 +122,11 @@
     font-family: var(--sans);
     font-size: 13px; font-weight: 500;
     padding: 9px 18px; border-radius: 8px;
-    background: var(--slate); color: #fff;
-    transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+    background: var(--blue); color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.26);
+    transition: background-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
-  .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
+  .nav-cta:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.34); }
   .nav-cta::after { display: none; }
 
   .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
@@ -143,32 +150,20 @@
   .btn svg { width: 16px; height: 16px; }
 
   /* ============ HERO ============ */
-  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; contain: layout paint; }
-  .hero::before {
-    content: "";
-    position: absolute; inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.055) 1px, transparent 0);
-    background-size: 34px 34px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 78%);
-    mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 78%);
-    z-index: 0;
-  }
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; contain: layout paint; overflow: hidden; }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
   .hero-grid {
     position: relative; z-index: 2;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    align-items: center;
-    gap: 60px;
-    padding: 130px 0 90px;
+    padding: 150px 0 100px;
     width: 100%;
   }
-  .hero-copy { max-width: 640px; }
+  .hero-copy { max-width: 760px; }
   .hero h1 {
-    font-family: var(--sans);
+    font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(2.4rem, 5.2vw, 4.1rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.5rem, 5.4vw, 4.3rem);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
     margin: 28px 0 26px;
   }
   .hero h1 .hl { color: var(--blue); }
@@ -208,9 +203,9 @@
   .section-head .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
   .section-head .kicker .idx { color: var(--blue); }
   .section-head h2 {
-    font-family: var(--sans); font-weight: 600;
+    font-family: var(--display); font-weight: 600;
     font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-    line-height: 1.1; letter-spacing: -0.03em;
+    line-height: 1.08; letter-spacing: -0.025em;
     margin-top: 20px;
   }
   .section-head p { color: var(--muted); font-weight: 300; margin-top: 16px; font-size: 1.05rem; }
@@ -250,7 +245,7 @@
   .sc-index { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
   .sc-arrow { color: var(--muted); transition: transform 0.35s var(--ease), color 0.35s var(--ease); }
   .service-card:hover .sc-arrow { transform: translate(3px, -3px); color: var(--blue); }
-  .service-card h3 { font-family: var(--sans); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .service-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.32rem; letter-spacing: -0.015em; }
   .service-card p { color: var(--muted); font-weight: 300; font-size: 0.96rem; }
 
   /* ---- CSS UI Mockups (production-look) ---- */
@@ -381,11 +376,23 @@
   }
   .sheet-close:hover { background: var(--slate); color: #fff; }
   .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-  .sheet-visual { background: #EEF2F7; padding: 54px 48px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line-2); }
+  .sheet-visual { background: #EEF2F7; padding: 40px 40px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line-2); }
   .sheet-visual .mock { width: 100%; border-radius: 12px; border: 1px solid var(--line-2); box-shadow: var(--shadow-md); }
+  .sheet-gallery { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .sheet-gallery .g-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sheet-gallery .g-thumbs .mock { border-radius: 10px; box-shadow: var(--shadow-sm); }
+
+  /* Mobile-screen mockup (extra gallery image) */
+  .mock-mobile { aspect-ratio: 16 / 10; background: #E9EEF5; display: flex; align-items: center; justify-content: center; }
+  .mm { width: 40%; aspect-ratio: 9 / 16; background: #fff; border-radius: 14px; border: 1px solid var(--line-2); box-shadow: var(--shadow-sm); padding: 12px 9px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .mm::before { content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 26px; height: 4px; border-radius: 2px; background: #CBD5E1; }
+  .mm .img { margin-top: 12px; height: 30%; border-radius: 8px; background: linear-gradient(135deg, #DBEAFE, #EFF6FF); }
+  .mm i { height: 6px; border-radius: 3px; background: #E2E8F0; display: block; }
+  .mm i.s { width: 66%; }
+  .mm .cta { margin-top: auto; height: 15px; border-radius: 8px; background: var(--blue); }
   .sheet-content { padding: 54px 52px 56px; }
   .sheet-content .eyebrow { margin-bottom: 18px; }
-  .sheet-content h2 { font-family: var(--sans); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 26px; }
+  .sheet-content h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 26px; }
   .sheet-content h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 12px; }
   .sheet-content h4:first-of-type { margin-top: 0; }
   .sheet-content p { color: var(--muted); font-weight: 300; }
@@ -453,6 +460,7 @@
 
   <!-- HERO -->
   <header class="hero" id="top" data-testid="hero-section">
+    <canvas id="hero-canvas" data-testid="hero-visual"></canvas>
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -470,37 +478,6 @@
             <div class="stat"><div class="num">99<span style="font-size:1rem">%</span></div><div class="lbl">Lighthouse scores</div></div>
             <div class="stat"><div class="num">6<span style="font-size:1rem">yrs</span></div><div class="lbl">Engineering craft</div></div>
           </div>
-        </div>
-
-        <div class="hero-visual" id="heroVisual" data-testid="hero-visual">
-          <div class="hv-badge"><span class="dot"></span> precision.build</div>
-          <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <g class="hv-float">
-              <!-- bottom platform -->
-              <polygon points="230,300 370,372 230,444 90,372" fill="rgba(37,99,235,0.05)" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.5"/>
-              <!-- mid platform -->
-              <polygon points="230,222 370,294 230,366 90,294" fill="rgba(37,99,235,0.06)" stroke="#2563EB" stroke-width="1.5" stroke-opacity="0.7"/>
-              <!-- top platform (highlight) -->
-              <polygon points="230,144 370,216 230,288 90,216" fill="rgba(37,99,235,0.10)" stroke="#2563EB" stroke-width="2"/>
-              <!-- columns -->
-              <line x1="90" y1="216" x2="90" y2="372" stroke="#0F172A" stroke-width="1.5" stroke-opacity="0.35"/>
-              <line x1="370" y1="216" x2="370" y2="372" stroke="#0F172A" stroke-width="1.5" stroke-opacity="0.35"/>
-              <line x1="230" y1="288" x2="230" y2="444" stroke="#0F172A" stroke-width="1.5" stroke-opacity="0.35"/>
-              <!-- ascending accent line -->
-              <line x1="230" y1="288" x2="230" y2="70" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <!-- nodes -->
-              <circle cx="230" cy="144" r="6" fill="#2563EB"/>
-              <circle cx="230" cy="70" r="8" fill="#fff" stroke="#D4AF37" stroke-width="2.5"/>
-              <circle cx="90" cy="216" r="4.5" fill="#0F172A"/>
-              <circle cx="370" cy="216" r="4.5" fill="#0F172A"/>
-              <!-- top face inner grid -->
-              <line x1="160" y1="180" x2="300" y2="252" stroke="#2563EB" stroke-width="1" stroke-opacity="0.4"/>
-              <line x1="300" y1="180" x2="160" y2="252" stroke="#2563EB" stroke-width="1" stroke-opacity="0.4"/>
-            </g>
-            <!-- corner measurement ticks -->
-            <path d="M20 40 h26 M20 40 v26" stroke="#0F172A" stroke-width="1.5" stroke-opacity="0.3"/>
-            <path d="M440 420 h-26 M440 420 v-26" stroke="#0F172A" stroke-width="1.5" stroke-opacity="0.3"/>
-          </svg>
         </div>
       </div>
     </div>
@@ -734,20 +711,96 @@
       document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
     }
 
-    /* Hero subtle parallax */
-    var heroVisual = document.getElementById("heroVisual");
-    if (heroVisual && !prefersReduced && window.matchMedia("(hover: hover)").matches) {
-      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-      window.addEventListener("pointermove", function (e) {
-        cx = (e.clientX / window.innerWidth - 0.5) * 18;
-        cy = (e.clientY / window.innerHeight - 0.5) * 18;
-        if (!raf) { raf = requestAnimationFrame(loop); }
-      });
-      function loop() {
-        tx += (cx - tx) * 0.06; ty += (cy - ty) * 0.06;
-        heroVisual.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
-        if (Math.abs(cx - tx) > 0.1 || Math.abs(cy - ty) > 0.1) { raf = requestAnimationFrame(loop); } else { raf = null; }
+    /* Hero neural-network background (restored) */
+    var canvas = document.getElementById("hero-canvas");
+    if (canvas && !prefersReduced) {
+      var ctx = canvas.getContext("2d");
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = 0, H = 0, nodes = [], signals = [], rafId = null;
+      var COUNT = 0, MAXD = 170, CURSOR_R = 190;
+      var mouseP = { x: -9999, y: -9999 };
+
+      function sizeCanvas() {
+        W = canvas.offsetWidth; H = canvas.offsetHeight;
+        if (!W || !H) { return; }
+        canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        COUNT = Math.max(26, Math.min(70, Math.floor((W * H) / 22000)));
+        MAXD = Math.min(185, Math.max(120, W / 8.5));
+        build();
       }
+      function build() {
+        nodes = [];
+        for (var i = 0; i < COUNT; i++) {
+          var x = Math.random() * W, y = Math.random() * H;
+          nodes.push({ x: x, y: y, hx: x, hy: y, vx: 0, vy: 0,
+            hvx: (Math.random() - 0.5) * 0.12, hvy: (Math.random() - 0.5) * 0.12, r: 1.1 + Math.random() * 1.6 });
+        }
+        signals = [];
+        var sc = Math.max(3, Math.floor(COUNT / 14));
+        for (var s = 0; s < sc; s++) { signals.push(newSignal()); }
+      }
+      function nearest(a) {
+        var best = a, bd = 1e12;
+        for (var j = 0; j < nodes.length; j++) {
+          if (j === a) { continue; }
+          var dx = nodes[a].x - nodes[j].x, dy = nodes[a].y - nodes[j].y, d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; best = j; }
+        }
+        return best;
+      }
+      function newSignal() { var a = Math.floor(Math.random() * COUNT); return { a: a, b: nearest(a), t: Math.random() * 0.4, sp: 0.005 + Math.random() * 0.01 }; }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        var i, j, n, dx, dy, dist;
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i];
+          n.hx += n.hvx; n.hy += n.hvy;
+          if (n.hx < 0 || n.hx > W) { n.hvx *= -1; n.hx = Math.max(0, Math.min(W, n.hx)); }
+          if (n.hy < 0 || n.hy > H) { n.hvy *= -1; n.hy = Math.max(0, Math.min(H, n.hy)); }
+          n.vx += (n.hx - n.x) * 0.008; n.vy += (n.hy - n.y) * 0.008;
+          dx = n.x - mouseP.x; dy = n.y - mouseP.y; dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CURSOR_R && dist > 0.01) { var f = (1 - dist / CURSOR_R); n.vx += (dx / dist) * f * f * 2.6; n.vy += (dy / dist) * f * f * 2.6; }
+          n.vx *= 0.87; n.vy *= 0.87; n.x += n.vx; n.y += n.vy;
+        }
+        for (i = 0; i < nodes.length; i++) {
+          for (j = i + 1; j < nodes.length; j++) {
+            dx = nodes[i].x - nodes[j].x; dy = nodes[i].y - nodes[j].y; dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < MAXD) {
+              ctx.strokeStyle = "rgba(15, 23, 42, " + ((1 - dist / MAXD) * 0.11) + ")";
+              ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+            }
+          }
+          dx = nodes[i].x - mouseP.x; dy = nodes[i].y - mouseP.y; dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CURSOR_R) {
+            ctx.strokeStyle = "rgba(37, 99, 235, " + ((1 - dist / CURSOR_R) * 0.32) + ")";
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouseP.x, mouseP.y); ctx.stroke();
+          }
+        }
+        for (i = 0; i < nodes.length; i++) {
+          n = nodes[i]; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(37, 99, 235, 0.5)"; ctx.fill();
+        }
+        for (i = 0; i < signals.length; i++) {
+          var sg = signals[i]; var a = nodes[sg.a], b = nodes[sg.b];
+          if (!a || !b) { signals[i] = newSignal(); continue; }
+          sg.t += sg.sp;
+          if (sg.t >= 1) { signals[i] = newSignal(); continue; }
+          var e = sg.t < 0.5 ? 2 * sg.t * sg.t : -1 + (4 - 2 * sg.t) * sg.t;
+          var sx = a.x + (b.x - a.x) * e, sy = a.y + (b.y - a.y) * e;
+          ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fillStyle = "rgba(212, 175, 55, 0.14)"; ctx.fill();
+          ctx.beginPath(); ctx.arc(sx, sy, 1.7, 0, Math.PI * 2); ctx.fillStyle = "rgba(212, 175, 55, 0.9)"; ctx.fill();
+        }
+        rafId = requestAnimationFrame(draw);
+      }
+      function start() { if (!rafId) { rafId = requestAnimationFrame(draw); } }
+      function stop() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+      window.addEventListener("resize", sizeCanvas);
+      window.addEventListener("pointermove", function (e) { var r = canvas.getBoundingClientRect(); mouseP.x = e.clientX - r.left; mouseP.y = e.clientY - r.top; });
+      window.addEventListener("pointerleave", function () { mouseP.x = -9999; mouseP.y = -9999; });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) { stop(); } else { start(); } });
+      sizeCanvas(); start();
     }
 
     /* Service mockups (reused inside the slide-up sheet) */
@@ -755,7 +808,16 @@
       portal: '<div class="mock"><div class="mock-chrome"><i></i><i></i><i></i><span class="url"></span></div><div class="mock-view"><div class="mp"><div class="mp-side"><i></i><i></i><i></i><i></i></div><div class="mp-main"><div class="mp-stats"><div></div><div></div><div></div></div><div class="mp-table"><span></span><span></span><span></span><span></span></div></div></div></div></div>',
       shop: '<div class="mock"><div class="mock-chrome"><i></i><i></i><i></i><span class="url"></span></div><div class="mock-view"><div class="ms"><div class="ms-top"><b>STOREFRONT</b><span class="cart"></span></div><div class="ms-grid"><div class="ms-prod"><div class="img a"></div><i></i><i class="price"></i></div><div class="ms-prod"><div class="img"></div><i></i><i class="price"></i></div><div class="ms-prod"><div class="img b"></div><i></i><i class="price"></i></div><div class="ms-prod"><div class="img"></div><i></i><i class="price"></i></div><div class="ms-prod"><div class="img b"></div><i></i><i class="price"></i></div><div class="ms-prod"><div class="img a"></div><i></i><i class="price"></i></div></div></div></div></div>',
       landing: '<div class="mock"><div class="mock-chrome"><i></i><i></i><i></i><span class="url"></span></div><div class="mock-view"><div class="ml"><div class="h1"></div><div class="h2"></div><div class="cta"></div><div class="logos"><i></i><i></i><i></i><i></i></div></div></div></div>',
-      dashboard: '<div class="mock"><div class="mock-chrome"><i></i><i></i><i></i><span class="url"></span></div><div class="mock-view"><div class="md"><div class="md-kpis"><div></div><div></div><div></div></div><div class="md-charts"><div class="md-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:92%"></i></div><div class="md-line"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><polyline points="0,45 20,38 40,42 60,22 80,28 100,10" fill="none" stroke="#D4AF37" stroke-width="2.5"/></svg></div></div></div></div></div>'
+      dashboard: '<div class="mock"><div class="mock-chrome"><i></i><i></i><i></i><span class="url"></span></div><div class="mock-view"><div class="md"><div class="md-kpis"><div></div><div></div><div></div></div><div class="md-charts"><div class="md-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:92%"></i></div><div class="md-line"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><polyline points="0,45 20,38 40,42 60,22 80,28 100,10" fill="none" stroke="#D4AF37" stroke-width="2.5"/></svg></div></div></div></div></div>',
+      mobile: '<div class="mock mock-mobile"><div class="mm"><div class="img"></div><i></i><i class="s"></i><i></i><i class="s"></i><span class="cta"></span></div></div>'
+    };
+
+    /* Each service shows a multi-image gallery (desktop + companion + mobile screens) */
+    var GALLERY = {
+      portal: ["portal", "dashboard", "mobile"],
+      shop: ["shop", "mobile", "landing"],
+      landing: ["landing", "mobile", "dashboard"],
+      dashboard: ["dashboard", "portal", "mobile"]
     };
 
     var SERVICES = {
@@ -800,7 +862,10 @@
       var d = SERVICES[key];
       if (!d) { return; }
       lastFocused = document.activeElement;
-      sheetVisual.innerHTML = MOCKS[key] || "";
+      var g = GALLERY[key] || [key];
+      sheetVisual.innerHTML =
+        '<div class="sheet-gallery"><div class="g-main">' + (MOCKS[g[0]] || "") + '</div>' +
+        '<div class="g-thumbs">' + (MOCKS[g[1]] || "") + (MOCKS[g[2]] || "") + '</div></div>';
       sheetEyebrow.textContent = "Website Service";
       sheetTitle.textContent = d.title;
       sheetProblem.textContent = d.problem;
