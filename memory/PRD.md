@@ -36,3 +36,12 @@ glass blob in hero. Plain HTML/CSS/JS, no build step, Three.js via CDN.
 - Depth added: drop shadows on cards/testimonials/primary btn + subtle JS 3D hover-tilt (rotateX/rotateY) on project cards.
 - Hero layout stabilized (contain: layout paint) — 0px shift verified.
 - Tested: testing_agent_v3 iteration_2 -> 100% frontend pass, 0 console errors.
+
+## Update 3 (2025) — "Engineering dashboard" upgrade
+- Hero: replaced particle field with a Canvas-API NEURAL-NETWORK "digital twin" — nodes drift (wandering home) + spring toward home + spring-physics cursor repulsion + travelling gold pulse "signals". rAF, GPU-friendly, visibilitychange pause.
+- Nav: glass-morphism with backdrop-filter blur(20px), alpha 0.6.
+- Projects: clicking a card no longer navigates — opens an OS-level TERMINAL MODAL (data-testid terminal-modal) that expands from center over a blurred backdrop, showing per-project syntax-highlighted SQL/Python (custom regex highlighter, staggered line reveal). Cards keep <a href=project.html?p=slug> as no-JS fallback.
+- Depth: perspective(1000px) rotateX/rotateY mouse-tracked tilt + dynamic directional shadow; soft shadows/z-layering.
+- Stability: .hero uses contain:layout paint -> 0.00px shift verified. Modal centered/contained at 1920 & 390.
+- Fonts: added JetBrains Mono (terminal). Close via button/Esc/backdrop; focus restore + aria-modal.
+- Tested: testing_agent_v3 iteration_3 -> 100% frontend pass, 0 console errors.
