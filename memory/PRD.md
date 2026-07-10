@@ -45,3 +45,11 @@ glass blob in hero. Plain HTML/CSS/JS, no build step, Three.js via CDN.
 - Stability: .hero uses contain:layout paint -> 0.00px shift verified. Modal centered/contained at 1920 & 390.
 - Fonts: added JetBrains Mono (terminal). Close via button/Esc/backdrop; focus restore + aria-modal.
 - Tested: testing_agent_v3 iteration_3 -> 100% frontend pass, 0 console errors.
+
+## Update 5 (2025) — Corporate Minimalist rebrand + refinements
+- Full rebrand to "Premium Agency" theme: off-white #F8FAFC base, deep slate #0F172A, precision blue #2563EB accent, muted gold #D4AF37 secondary.
+- Typography: Bricolage Grotesque (display headings), Inter (body), JetBrains Mono (data/numbers).
+- Projects -> "Services & Capabilities": 4 service cards (Enterprise Portal, E-Commerce, Corporate Landing, Data Dashboard) with CSS production-look mockups. Click/Enter opens a SLIDE-UP modal (Problem Solved / Key Features / Tech Stack / "Request a similar solution" CTA) — NO code.
+- Follow-up tweaks: nav "Start a project" recolored slate->precision blue; hero geometric object removed and animated neural-network canvas background restored (blue nodes, gold pulses, cursor spring); service modal now shows a 3-image gallery (desktop + companion + mobile screens).
+- BUG FIX: mobile fullscreen menu was clipped (backdrop-filter on <nav> created containing block) -> moved glass to nav::before; #navLinks now fills viewport.
+- Tested: testing_agent_v3 iteration_4 (9/10, mobile bug) then iteration_5 -> 100% (11/11), 0 console errors. project.html removed.
